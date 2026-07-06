@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Website:  https://openfoam.org                  |
+|   \\  /    A nd           | Version:  10                                    |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+// omega = sqrt(k) / (Cmu^0.25 * L)
+// L = 0.07 * Dh,  Dh = 3.83 mm (sección inlet 45x2 mm)
+// omega = sqrt(0.2838) / (0.09^0.25 * 0.000268) = 3628 s^-1
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 3628;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 3628;
+    }
+
+    walls
+    {
+        type            omegaWallFunction;
+        value           uniform 1e-12;
+    }
+
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 3628;
+        value           uniform 3628;
+    }
+
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

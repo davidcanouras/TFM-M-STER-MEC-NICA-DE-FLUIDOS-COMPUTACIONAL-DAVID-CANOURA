@@ -1,0 +1,77 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  10
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     compressibleInterFoam;
+
+startFrom       latestTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         0.35;
+
+deltaT          1e-6;
+
+writeControl    adjustableRunTime;
+
+writeInterval   0.001;
+
+purgeWrite      0;
+
+writeFormat     binary;
+
+writePrecision  8;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   10;
+
+runTimeModifiable yes;
+
+adjustTimeStep  yes;
+maxCo           0.5;
+maxAlphaCo      0.25;
+maxDeltaT       1e-4;
+
+functions
+{
+    clampT
+    {
+        type            coded;
+        libs            ("libutilityFunctionObjects.so");
+        name            clampT;
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    none;
+
+        codeExecute
+        #{
+            volScalarField& T = const_cast<volScalarField&>(
+                mesh().lookupObject<volScalarField>("T")
+            );
+            T = max(
+                min(T, dimensionedScalar("Tmax", dimTemperature, 1500)),
+                    dimensionedScalar("Tmin", dimTemperature, 250)
+            );
+            T.correctBoundaryConditions();
+        #};
+    }
+}
+
+// ************************************************************************* //

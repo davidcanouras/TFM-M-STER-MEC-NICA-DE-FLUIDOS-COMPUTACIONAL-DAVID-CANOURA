@@ -1,0 +1,16 @@
+solid colada - outlet-1
+   facet normal -9.848080e-01 -1.736467e-01 0.000000e+00
+      outer loop
+         vertex 2.037771e-03 1.406791e-02 3.802633e-02
+         vertex 2.037771e-03 1.406791e-02 5.267367e-02
+         vertex 1.861445e-03 1.506791e-02 3.785000e-02
+      endloop
+   endfacet
+   facet normal -9.848080e-01 -1.736467e-01 0.000000e+00
+      outer loop
+         vertex 1.861445e-03 1.506791e-02 3.785000e-02
+         vertex 2.037771e-03 1.406791e-02 5.267367e-02
+         vertex 1.861445e-03 1.506791e-02 5.285000e-02
+      endloop
+   endfacet
+endsolid colada - outlet-1
